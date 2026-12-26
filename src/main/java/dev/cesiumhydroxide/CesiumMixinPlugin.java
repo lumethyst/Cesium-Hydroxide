@@ -14,9 +14,11 @@ public class CesiumMixinPlugin implements IMixinConfigPlugin {
         String name = mixin.substring(mixin.lastIndexOf('.') + 1);
         return switch (name) {
             case "EntityCullingMixin" ->
-                    CesiumHydroxide.CONFIG.entityCulling() && !loaded("entityculling");
+                    (CesiumHydroxide.CONFIG.entityCulling()
+                            || CesiumHydroxide.CONFIG.occlusionCulling()) && !loaded("entityculling");
             case "BlockEntityCullingMixin" ->
-                    CesiumHydroxide.CONFIG.blockEntityCulling() && !loaded("entityculling");
+                    (CesiumHydroxide.CONFIG.blockEntityCulling()
+                            || CesiumHydroxide.CONFIG.occlusionCulling()) && !loaded("entityculling");
             case "ParticleMixin" -> CesiumHydroxide.CONFIG.particleReduction();
             default -> true;
         };

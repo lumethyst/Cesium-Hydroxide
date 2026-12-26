@@ -2,7 +2,7 @@
 
 All-in-one optimization mod for Minecraft Java Edition (Fabric, client side), written from scratch.
 
-**Status: 0.1.0, experimental. Target: Minecraft 26.2.**
+**Status: 0.2.0, experimental. Target: Minecraft 26.2.**
 
 ## Features
 
@@ -11,7 +11,7 @@ All-in-one optimization mod for Minecraft Java Edition (Fabric, client side), wr
 | Entity distance culling | 0.1 | Entity Culling |
 | Block entity distance culling | 0.1 | Entity Culling, More Culling |
 | Particle reduction | 0.1 | - |
-| Occlusion culling (hidden behind walls) | planned | Entity Culling, More Culling |
+| Occlusion culling (hidden behind walls) | 0.2 | Entity Culling, More Culling |
 | HUD / text batching | planned | ImmediatelyFast |
 | Skip redundant client work | planned | BadOptimizations |
 | Game logic | planned | Lithium |
@@ -38,6 +38,7 @@ For the dev client: `gradle runClient`.
 |---|---|
 | entityCulling / entityDistance | true / 64 blocks |
 | blockEntityCulling / blockEntityDistance | true / 48 blocks |
+| occlusionCulling | true |
 | particleReduction / particlePercent / particleDistance | true / 50 / 32 blocks |
 
 Both culling modules turn off when the Entity Culling mod is installed.

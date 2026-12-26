@@ -11,9 +11,10 @@ import java.util.Properties;
 public record Config(
         boolean entityCulling, int entityDistance,
         boolean blockEntityCulling, int blockEntityDistance,
-        boolean particleReduction, int particlePercent, int particleDistance) {
+        boolean particleReduction, int particlePercent, int particleDistance,
+        boolean occlusionCulling) {
 
-    public static final Config DEFAULT = new Config(true, 64, true, 48, true, 50, 32);
+    public static final Config DEFAULT = new Config(true, 64, true, 48, true, 50, 32, true);
 
     public static Config load(Path file) {
         Properties p = new Properties();
@@ -33,7 +34,8 @@ public record Config(
                 num(p, "blockEntityDistance", d.blockEntityDistance, 16, 512),
                 bool(p, "particleReduction", d.particleReduction),
                 num(p, "particlePercent", d.particlePercent, 0, 100),
-                num(p, "particleDistance", d.particleDistance, 8, 512));
+                num(p, "particleDistance", d.particleDistance, 8, 512),
+                bool(p, "occlusionCulling", d.occlusionCulling));
         c.save(file);
         return c;
     }
@@ -47,6 +49,7 @@ public record Config(
         p.setProperty("particleReduction", String.valueOf(particleReduction));
         p.setProperty("particlePercent", String.valueOf(particlePercent));
         p.setProperty("particleDistance", String.valueOf(particleDistance));
+        p.setProperty("occlusionCulling", String.valueOf(occlusionCulling));
         try {
             if (file.getParent() != null) Files.createDirectories(file.getParent());
             try (Writer w = Files.newBufferedWriter(file)) {
