@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "cesium_hydroxide",
+  "version": "${version}",
+  "name": "Cesium Hydroxide",
+  "description": "All-in-one optimization mod, written from scratch.",
+  "license": "MIT",
+  "environment": "client",
+  "mixins": ["cesium_hydroxide.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.19.3",
+    "minecraft": "~26.2",
+    "java": ">=25"
+  }
+}

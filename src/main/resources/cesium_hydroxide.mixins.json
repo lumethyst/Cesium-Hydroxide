@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.cesiumhydroxide.mixin",
+  "plugin": "dev.cesiumhydroxide.CesiumMixinPlugin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "EntityCullingMixin",
+    "BlockEntityCullingMixin",
+    "ParticleMixin"
+  ],
+  "injectors": { "defaultRequire": 1 }
+}
